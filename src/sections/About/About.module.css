@@ -1,0 +1,296 @@
+.about {
+  background: var(--color-bg);
+  padding: var(--space-32) 0;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-20);
+}
+
+/* ─── Section Header ─────────────────────────────────────────────────────── */
+.header {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--krow-blue);
+}
+
+.title {
+  font-size: clamp(32px, 3.5vw, 48px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -1.5px;
+  color: var(--color-text);
+}
+
+.subtitle {
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--color-text-secondary);
+}
+
+/* ─── Features Grid ──────────────────────────────────────────────────────── */
+.features {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-4);
+}
+
+.featureCard {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-xl);
+  padding: var(--space-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  transition:
+    border-color 0.2s var(--ease-out),
+    box-shadow 0.2s var(--ease-out),
+    transform 0.2s var(--ease-out);
+}
+
+.featureCard:hover {
+  border-color: rgba(0, 44, 111, 0.15);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+}
+
+.featureIcon {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--krow-blue-soft);
+  border-radius: var(--radius-lg);
+  color: var(--krow-navy);
+  flex-shrink: 0;
+}
+
+.featureTitle {
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.3px;
+  color: var(--color-text);
+}
+
+.featureDesc {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+/* ─── Story Block ────────────────────────────────────────────────────────── */
+.story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-16);
+  align-items: center;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-12) var(--space-12);
+  overflow: hidden;
+}
+
+.storyContent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.storyTitle {
+  font-size: clamp(24px, 2.5vw, 32px);
+  font-weight: 700;
+  letter-spacing: -0.8px;
+  line-height: 1.2;
+  color: var(--color-text);
+}
+
+.storyText {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+}
+
+.storyPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--krow-navy);
+  background: rgba(0, 44, 111, 0.07);
+  border: 1px solid rgba(0, 44, 111, 0.1);
+  padding: 5px 12px;
+  border-radius: var(--radius-full);
+}
+
+/* ─── Story Visual ───────────────────────────────────────────────────────── */
+.storyVisual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.visualOrb {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, var(--krow-blue-soft) 0%, transparent 70%);
+  border-radius: var(--radius-full);
+  z-index: 0;
+}
+
+.visualCard {
+  position: relative;
+  z-index: 1;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  width: 100%;
+  max-width: 320px;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.visualCardHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.visualAvatar {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+}
+
+.visualName {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.visualMeta {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  margin-top: 2px;
+}
+
+.visualRoute {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.routePoint {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.routeDot {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+}
+
+.routeLine {
+  width: 2px;
+  height: 16px;
+  background: var(--color-border);
+  margin-left: 4px;
+}
+
+.visualFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border-light);
+}
+
+.visualSeats {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.visualPrice {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--krow-navy);
+}
+
+.visualBadge {
+  position: absolute;
+  bottom: -12px;
+  right: -8px;
+  z-index: 2;
+  background: #4CAF50;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  box-shadow: 0 4px 12px rgba(76, 175, 80, 0.35);
+  white-space: nowrap;
+}
+
+/* ─── Responsive ──────────────────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .features {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .about {
+    padding: var(--space-20) 0;
+  }
+
+  .story {
+    grid-template-columns: 1fr;
+    padding: var(--space-8);
+    gap: var(--space-10);
+  }
+
+  .storyVisual {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .features {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,99 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  letter-spacing: -0.01em;
+  position: relative;
+  transition:
+    background-color 0.2s var(--ease-out),
+    border-color 0.2s var(--ease-out),
+    color 0.2s var(--ease-out),
+    box-shadow 0.2s var(--ease-out),
+    transform 0.2s var(--ease-out);
+}
+
+.button:active {
+  transform: translateY(0) scale(0.98) !important;
+}
+
+.button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ─── Variants ───────────────────────────────────────────────────────────── */
+.primary {
+  background: var(--krow-navy);
+  color: #fff;
+  border-color: var(--krow-navy);
+}
+
+.primary:hover {
+  background: var(--krow-navy-deep);
+  box-shadow: 0 8px 28px rgba(0, 44, 111, 0.28);
+  transform: translateY(-1px);
+}
+
+.secondary {
+  background: transparent;
+  color: var(--krow-navy);
+  border-color: var(--color-border);
+}
+
+.secondary:hover {
+  background: var(--color-surface);
+  border-color: var(--krow-navy);
+  transform: translateY(-1px);
+}
+
+.ghost {
+  background: transparent;
+  color: rgba(255, 255, 255, 0.75);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.ghost:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.cta {
+  background: #fff;
+  color: var(--krow-navy);
+  border-color: transparent;
+  font-weight: 600;
+}
+
+.cta:hover {
+  background: var(--color-surface);
+  box-shadow: 0 4px 16px rgba(255, 255, 255, 0.22);
+  transform: translateY(-1px);
+}
+
+/* ─── Sizes ──────────────────────────────────────────────────────────────── */
+.sm {
+  padding: 7px 16px;
+  font-size: 13px;
+  border-radius: var(--radius-md);
+}
+
+.md {
+  padding: 11px 24px;
+  font-size: 14.5px;
+  border-radius: var(--radius-md);
+}
+
+.lg {
+  padding: 15px 32px;
+  font-size: 16px;
+  border-radius: var(--radius-lg);
+}

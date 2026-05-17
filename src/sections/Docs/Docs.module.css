@@ -1,0 +1,337 @@
+.docs {
+  position: relative;
+  background: var(--color-surface);
+  padding: var(--space-32) 0;
+  overflow: hidden;
+}
+
+/* ─── Background ─────────────────────────────────────────────────────────── */
+.bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.bgGradient {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 40% at 90% 10%, rgba(75, 123, 222, 0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 50% at 10% 90%, rgba(0, 44, 111, 0.06) 0%, transparent 60%);
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+/* ─── Header ─────────────────────────────────────────────────────────────── */
+.header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-8) var(--space-12);
+  align-items: end;
+}
+
+.header > .eyebrow,
+.header > .title,
+.header > .subtitle {
+  grid-column: 1;
+}
+
+.headerActions {
+  grid-column: 2;
+  grid-row: 1 / 4;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  justify-content: flex-end;
+  align-items: flex-end;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--krow-blue);
+}
+
+.title {
+  font-size: clamp(32px, 3.5vw, 48px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -1.5px;
+  color: var(--color-text);
+}
+
+.subtitle {
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--color-text-secondary);
+  max-width: 480px;
+}
+
+/* ─── Doc Cards Grid ─────────────────────────────────────────────────────── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-xl);
+  padding: var(--space-7);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    border-color 0.2s var(--ease-out),
+    box-shadow 0.2s var(--ease-out),
+    transform 0.2s var(--ease-out);
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--krow-blue-soft) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.card:hover {
+  border-color: rgba(0, 44, 111, 0.18);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+.cardTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  position: relative;
+}
+
+.cardTags {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.tag {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: var(--radius-full);
+}
+
+.badge {
+  font-size: 11px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--krow-blue);
+  padding: 3px 9px;
+  border-radius: var(--radius-full);
+}
+
+.cardArrow {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+  transition: all 0.2s var(--ease-out);
+  flex-shrink: 0;
+}
+
+.card:hover .cardArrow {
+  background: var(--krow-navy);
+  color: #fff;
+  transform: translate(2px, -2px);
+}
+
+.cardTitle {
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.4px;
+  color: var(--color-text);
+  position: relative;
+}
+
+.cardDesc {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--color-text-secondary);
+  flex: 1;
+  position: relative;
+}
+
+.cardFooter {
+  position: relative;
+  margin-top: auto;
+}
+
+.readMore {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--krow-blue);
+  transition: color 0.15s;
+}
+
+.card:hover .readMore {
+  color: var(--krow-navy);
+}
+
+/* ─── Code Block ─────────────────────────────────────────────────────────── */
+.codeBlock {
+  background: #0d1117;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-xl);
+}
+
+.codeHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-6);
+  background: rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.windowDots {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.windowDots span {
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-full);
+  display: block;
+}
+
+.codeFileName {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.codeLang {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.25);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.codePre {
+  margin: 0;
+  padding: var(--space-6) 0 var(--space-8);
+  overflow-x: auto;
+}
+
+.codeContent {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.codeLine {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-4);
+  padding: 1px var(--space-6);
+  color: rgba(255, 255, 255, 0.75);
+  transition: background 0.15s;
+}
+
+.codeLine:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.lineNum {
+  min-width: 24px;
+  text-align: right;
+  color: rgba(255, 255, 255, 0.2);
+  font-size: 12px;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.comment {
+  color: rgba(255, 255, 255, 0.3);
+  font-style: italic;
+}
+
+/* Syntax highlighting via global CSS (dangerouslySetInnerHTML) */
+:global(keyword) {
+  color: #c792ea;
+}
+:global(string) {
+  color: #c3e88d;
+}
+:global(method) {
+  color: #82aaff;
+}
+
+/* ─── Responsive ──────────────────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .header {
+    grid-template-columns: 1fr;
+  }
+
+  .headerActions {
+    grid-column: 1;
+    grid-row: auto;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 768px) {
+  .docs {
+    padding: var(--space-20) 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .headerActions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
